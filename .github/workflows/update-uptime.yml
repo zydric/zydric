@@ -1,0 +1,21 @@
+name: Update Uptime
+
+on:
+  schedule:
+    - cron: "0 16 * * *" # 00:00 PHT (UTC+8)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 update_uptime.py
+      - run: |
+          git diff --quiet profile_fastfetch.svg && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update uptime" && git push
